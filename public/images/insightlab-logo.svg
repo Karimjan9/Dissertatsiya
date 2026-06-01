@@ -1,0 +1,6 @@
+<svg width="192" height="48" viewBox="0 0 192 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="12" fill="#4F46E5"/>
+  <path d="M18 8h12M23 8v10L12.5 36.2A3 3 0 0 0 15.1 41h17.8a3 3 0 0 0 2.6-4.8L25 18V8" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 31h12M20 36h8M20 24h.1M29 26h.1" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <text x="60" y="32" fill="#020617" font-family="Figtree, Arial, sans-serif" font-size="26" font-weight="900">InsightLab</text>
+</svg>

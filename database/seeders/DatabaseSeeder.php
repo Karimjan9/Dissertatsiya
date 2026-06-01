@@ -112,7 +112,7 @@ class DatabaseSeeder extends Seeder
             'login' => 'test',
             'email' => 'test@dasturlab.local',
             'email_verified_at' => now(),
-            'password' => Hash::make('password'),
+            'password' => Hash::make('testlab'),
             'status' => 'active',
         ])->save();
 
@@ -123,6 +123,51 @@ class DatabaseSeeder extends Seeder
         ])->save();
 
         $user->roles()->syncWithoutDetaching([$superAdminRole?->id]);
+
+        $demoAccounts = [
+            [
+                'name' => 'Demo Super Admin',
+                'login' => 'superadmin',
+                'role' => Role::SUPER_ADMIN,
+            ],
+            [
+                'name' => 'Demo Administrator',
+                'login' => 'admin',
+                'role' => Role::ADMINISTRATOR,
+            ],
+            [
+                'name' => "Demo O'qituvchi",
+                'login' => 'teacher',
+                'role' => Role::TEACHER,
+            ],
+            [
+                'name' => 'Demo Talaba',
+                'login' => 'student',
+                'role' => Role::STUDENT,
+            ],
+        ];
+
+        foreach ($demoAccounts as $account) {
+            $role = Role::query()->where('name', $account['role'])->first();
+
+            if (! $role) {
+                continue;
+            }
+
+            $demoUser = User::query()->updateOrCreate(
+                ['login' => $account['login']],
+                [
+                    'name' => $account['name'],
+                    'email' => $account['login'].'@dasturlab.local',
+                    'email_verified_at' => now(),
+                    'password' => Hash::make($account['login'].'lab'),
+                    'status' => 'active',
+                    'role_id' => $role->id,
+                ],
+            );
+
+            $demoUser->roles()->sync([$role->id]);
+        }
 
         $course = Course::query()->firstOrCreate([
             'title' => 'Dasturlash asoslari',

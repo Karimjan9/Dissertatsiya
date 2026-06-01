@@ -167,6 +167,18 @@ php artisan config:clear
 
 Judge0 portini public internetga ochmaslik tavsiya qilinadi. Laravel serveri kira oladigan private network, firewall yoki reverse proxy orqali cheklangan endpoint xavfsizroq. Batafsil Docker yo'riqnoma: `docs/JUDGE0_SAFE_EXECUTION.md`.
 
+## Demo Loginlar
+
+Seeder ishga tushirilganda test uchun quyidagi foydalanuvchilar yaratiladi. Parol formati: `loginlab`.
+
+| Rol | Login | Parol | Qayerga kiradi |
+| --- | --- | --- | --- |
+| Super admin / metodist | `superadmin` | `superadminlab` | CoreLab, methodist va umumiy boshqaruv |
+| Administrator | `admin` | `adminlab` | CoreLab admin boshqaruvi |
+| O'qituvchi | `teacher` | `teacherlab` | Teacher panel, InsightLab AI test generator |
+| Talaba | `student` | `studentlab` | LearnLab, student test va coding workspace |
+| Eski demo user | `test` | `testlab` | Super admin compatibility akkaunti |
+
 ## Development
 
 ```bash
