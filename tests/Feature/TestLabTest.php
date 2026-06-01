@@ -7,6 +7,7 @@ use App\Models\Role;
 use App\Models\TestLabTest as TestModel;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class TestLabTest extends TestCase
@@ -57,9 +58,15 @@ class TestLabTest extends TestCase
             'total_questions' => 3,
         ]);
         $this->assertDatabaseCount('student_answers', 3);
+        $this->assertDatabaseHas('analytics_logs', [
+            'user_id' => $student->id,
+            'test_id' => $test->id,
+            'action_type' => 'test_failed',
+        ]);
 
         $attempt = $student->testAttempts()->first();
         $this->assertNotEmpty($attempt->diagnostic_summary['weak_topics']);
+        $this->assertNotEmpty($attempt->diagnostic_summary['recommendations']);
     }
 
     public function test_teacher_can_create_test(): void
@@ -118,6 +125,75 @@ class TestLabTest extends TestCase
         $this->assertDatabaseHas('answers', [
             'answer_text' => '$',
             'is_correct' => true,
+        ]);
+    }
+
+    public function test_teacher_can_generate_ai_test_draft_and_approve_it(): void
+    {
+        config()->set('services.openai.api_key', 'test-key');
+        config()->set('services.openai.model', 'gpt-4o-mini');
+
+        Http::fake([
+            'api.openai.com/v1/responses' => Http::response([
+                'id' => 'resp_test_123',
+                'model' => 'gpt-4o-mini',
+                'output_text' => json_encode($this->aiTestResponse()),
+                'usage' => [
+                    'input_tokens' => 120,
+                    'output_tokens' => 340,
+                    'total_tokens' => 460,
+                    'input_tokens_details' => ['cached_tokens' => 25],
+                ],
+            ]),
+        ]);
+
+        $teacher = $this->teacher();
+
+        $response = $this->actingAs($teacher)->post(route('insightlab.ai-test-generator.store'), [
+            'topic' => 'Laravel Middleware',
+            'level' => 'junior',
+            'language' => 'uzbek',
+            'question_count' => 10,
+            'question_type' => Question::SINGLE_CHOICE,
+            'difficulty_balance' => '70% easy, 20% medium, 10% hard',
+        ]);
+
+        $generation = \App\Models\AiTestGeneration::query()->firstOrFail();
+
+        $response->assertRedirect(route('insightlab.ai-test-generator.show', $generation));
+        $this->assertDatabaseHas('ai_test_generations', [
+            'teacher_id' => $teacher->id,
+            'topic' => 'Laravel Middleware',
+            'status' => 'draft',
+            'model' => 'gpt-4o-mini',
+            'response_id' => 'resp_test_123',
+            'total_tokens' => 460,
+            'moderation_status' => 'human_review_required',
+        ]);
+        $this->assertDatabaseHas('tests', [
+            'source' => 'ai',
+            'status' => 'draft',
+            'is_active' => false,
+        ]);
+        $this->assertDatabaseCount('questions', 10);
+        $this->assertDatabaseHas('questions', [
+            'question_text' => 'Laravel middleware nima qiladi?',
+            'ai_generated' => true,
+            'difficulty' => 'easy',
+        ]);
+
+        $approve = $this->actingAs($teacher)
+            ->post(route('insightlab.ai-test-generator.approve', $generation));
+
+        $approve->assertRedirect(route('insightlab.tests.index'));
+        $this->assertDatabaseHas('tests', [
+            'id' => $generation->test_id,
+            'status' => 'approved',
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('ai_test_generations', [
+            'id' => $generation->id,
+            'status' => 'approved',
         ]);
     }
 
@@ -194,5 +270,31 @@ class TestLabTest extends TestCase
         ]);
 
         return $test;
+    }
+
+    private function aiTestResponse(): array
+    {
+        return [
+            'title' => 'Laravel Middleware Junior Test',
+            'description' => 'Laravel middleware asoslari bo\'yicha AI draft.',
+            'questions' => collect(range(1, 10))->map(fn (int $number) => [
+                'question_text' => $number === 1
+                    ? 'Laravel middleware nima qiladi?'
+                    : "Laravel middleware savoli {$number}?",
+                'type' => Question::SINGLE_CHOICE,
+                'topic' => 'Laravel Middleware',
+                'difficulty' => $number <= 7 ? 'easy' : ($number <= 9 ? 'medium' : 'hard'),
+                'code_snippet' => '',
+                'explanation' => 'Middleware requestni filter qiladi.',
+                'quality_score' => 86,
+                'bloom_taxonomy' => 'understand',
+                'answers' => [
+                    ['answer_text' => 'Requestni filter qiladi', 'is_correct' => true],
+                    ['answer_text' => 'Faqat migration yaratadi', 'is_correct' => false],
+                    ['answer_text' => 'Blade faylni kompilyatsiya qiladi', 'is_correct' => false],
+                    ['answer_text' => 'Composer paket o\'rnatadi', 'is_correct' => false],
+                ],
+            ])->all(),
+        ];
     }
 }

@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\AiTestGeneration;
 use App\Models\Group;
+use App\Models\Submission;
+use App\Models\Task;
 use App\Models\User;
 use App\Services\AdminLab\AdminLabService;
 use App\Services\TeacherWorkloadService;
@@ -192,6 +195,54 @@ class AdminLabController extends Controller
     public function reports(): View
     {
         return $this->adminLab->reports();
+    }
+
+    public function aiSettings(): View
+    {
+        $logs = AiTestGeneration::query()
+            ->with(['teacher', 'test'])
+            ->latest()
+            ->paginate(15);
+
+        return view('corelab.ai-settings.index', [
+            'apiKeyConfigured' => filled(config('services.openai.api_key')),
+            'model' => config('services.openai.model'),
+            'timeout' => config('services.openai.timeout'),
+            'stats' => [
+                'generations' => AiTestGeneration::query()->count(),
+                'approved' => AiTestGeneration::query()->where('status', AiTestGeneration::STATUS_APPROVED)->count(),
+                'rejected' => AiTestGeneration::query()->where('status', AiTestGeneration::STATUS_REJECTED)->count(),
+                'tokens' => AiTestGeneration::query()->sum('total_tokens'),
+            ],
+            'logs' => $logs,
+        ]);
+    }
+
+    public function coreTasks(): View
+    {
+        return view('corelab.tasks.index', [
+            'tasks' => Task::query()
+                ->with(['course', 'lesson'])
+                ->withCount('testCases')
+                ->latest()
+                ->paginate(15),
+        ]);
+    }
+
+    public function coreSubmissions(): View
+    {
+        return view('corelab.submissions.index', [
+            'submissions' => Submission::query()
+                ->with(['user', 'task.lesson.course'])
+                ->latest('created_at')
+                ->paginate(15),
+            'stats' => [
+                'total' => Submission::query()->count(),
+                'accepted' => Submission::query()->where('status', 'Accepted')->count(),
+                'failed' => Submission::query()->whereNotNull('status')->where('status', '!=', 'Accepted')->count(),
+                'avg_score' => round((float) Submission::query()->avg('score'), 1),
+            ],
+        ]);
     }
 }
 

@@ -104,6 +104,23 @@ class AdminCrudTest extends TestCase
             ->assertSeeText('Karimov Akmal');
     }
 
+    public function test_admin_can_view_corelab_ai_settings(): void
+    {
+        config()->set('services.openai.api_key', 'test-key');
+        config()->set('services.openai.model', 'gpt-5.5');
+
+        $this->actingAsAdmin();
+
+        $response = $this->get(route('corelab.ai-settings'));
+
+        $response
+            ->assertOk()
+            ->assertSee('AI API Settings')
+            ->assertSee('Configured')
+            ->assertSee('gpt-5.5')
+            ->assertSee('Generation Logs');
+    }
+
     public function test_admin_can_manage_users(): void
     {
         $this->actingAsAdmin();

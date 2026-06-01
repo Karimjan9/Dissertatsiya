@@ -2,11 +2,11 @@
     <x-slot name="header">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-emerald-600">EduLab</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-emerald-600">LearnLab</p>
                 <h2 class="text-2xl font-bold leading-tight text-slate-950">Learning Dashboard</h2>
             </div>
             @if ($continueLesson)
-                <a href="{{ route('edulab.student.lessons.show', $continueLesson) }}" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">Continue Learning</a>
+                <a href="{{ route('learnlab.lessons.show', $continueLesson) }}" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">Continue Learning</a>
             @endif
         </div>
     </x-slot>
@@ -29,7 +29,7 @@
                             <h3 class="text-xl font-black text-slate-950">Next Lesson: {{ $continueLesson->title }}</h3>
                             <p class="mt-1 text-sm text-slate-500">{{ $continueLesson->course?->title }}</p>
                         </div>
-                        <a href="{{ route('edulab.student.lessons.show', $continueLesson) }}" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-emerald-700">Open Lesson</a>
+                        <a href="{{ route('learnlab.lessons.show', $continueLesson) }}" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-emerald-700">Open Lesson</a>
                     </div>
                 </section>
             @endif
@@ -37,11 +37,11 @@
             <section>
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-lg font-black text-slate-950">Mening kurslarim</h3>
-                    <a href="{{ route('edulab.student.courses.index') }}" class="text-sm font-bold text-emerald-700 hover:text-emerald-900">Barchasi</a>
+                    <a href="{{ route('learnlab.courses.index') }}" class="text-sm font-bold text-emerald-700 hover:text-emerald-900">Barchasi</a>
                 </div>
                 <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     @forelse ($courses as $course)
-                        <x-edulab.course-card :course="$course" :progress="$course->pivot->progress_percent" :href="route('edulab.student.courses.show', $course)" />
+                        <x-edulab.course-card :course="$course" :progress="$course->pivot->progress_percent" :href="route('learnlab.courses.show', $course)" />
                     @empty
                         <div class="rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500">Sizda hali kurs yo'q.</div>
                     @endforelse

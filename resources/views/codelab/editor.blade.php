@@ -6,10 +6,10 @@
     <x-slot name="header">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">CodeLab Editor</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">{{ request()->routeIs('learnlab.*') ? 'LearnLab Practice' : 'CodeLab Editor' }}</p>
                 <h2 class="text-2xl font-bold leading-tight text-slate-950">{{ $title }}</h2>
             </div>
-            <a href="{{ route('codelab.tasks.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Task List</a>
+            <a href="{{ route(request()->routeIs('learnlab.*') ? 'learnlab.tasks.index' : 'codelab.tasks.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">Task List</a>
         </div>
     </x-slot>
 

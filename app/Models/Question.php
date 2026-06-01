@@ -21,9 +21,14 @@ class Question extends Model
     protected $fillable = [
         'test_id',
         'type',
+        'difficulty',
         'topic',
         'question_text',
         'code_snippet',
+        'explanation',
+        'ai_generated',
+        'quality_score',
+        'bloom_taxonomy',
         'points',
         'position',
     ];
@@ -31,7 +36,9 @@ class Question extends Model
     protected function casts(): array
     {
         return [
+            'ai_generated' => 'boolean',
             'points' => 'decimal:2',
+            'quality_score' => 'integer',
         ];
     }
 

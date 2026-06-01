@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CodeSession;
 use App\Models\Submission;
 use App\Models\Task;
-use App\Services\JudgeLabGraderService;
+use App\Domain\Core\JudgeEngine;
 use App\Services\Judge0CodeExecutionService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -233,7 +233,7 @@ class CodeLabController extends Controller
         ]);
     }
 
-    public function submitTask(Request $request, string $task_id, JudgeLabGraderService $grader): JsonResponse
+    public function submitTask(Request $request, string $task_id, JudgeEngine $judgeEngine): JsonResponse
     {
         $task = Task::query()
             ->where('is_active', true)
@@ -242,7 +242,7 @@ class CodeLabController extends Controller
         $data = $this->validatedCodePayload($request);
 
         try {
-            $submission = $grader->grade(
+            $submission = $judgeEngine->grade(
                 $request->user(),
                 $task,
                 $data['language'],
@@ -314,12 +314,12 @@ class CodeLabController extends Controller
                 'status' => $session?->status ?? 'Ready',
                 'saveUrl' => request()->routeIs('teacher.*')
                     ? route('teacher.codelab.save')
-                    : (request()->routeIs('codelab.*') ? route('codelab.save') : route('student.codelab.save')),
+                    : (request()->routeIs('learnlab.*') ? route('learnlab.save') : (request()->routeIs('codelab.*') ? route('codelab.save') : route('student.codelab.save'))),
                 'runUrl' => request()->routeIs('teacher.*')
                     ? route('teacher.codelab.run')
-                    : (request()->routeIs('codelab.*') ? route('codelab.run') : route('student.codelab.run')),
+                    : (request()->routeIs('learnlab.*') ? route('learnlab.run') : (request()->routeIs('codelab.*') ? route('codelab.run') : route('student.codelab.run'))),
                 'submitUrl' => $task
-                    ? (request()->routeIs('codelab.*') ? route('codelab.tasks.submit', $task) : route('student.tasks.submit', $task))
+                    ? (request()->routeIs('learnlab.*') ? route('learnlab.practice.submit', $task) : (request()->routeIs('codelab.*') ? route('codelab.tasks.submit', $task) : route('student.tasks.submit', $task)))
                     : null,
             ],
         ]);

@@ -18,7 +18,7 @@
                         $hasTest = $lesson->tests->isNotEmpty();
                         $hasTask = $lesson->tasks->isNotEmpty();
                     @endphp
-                    <a href="{{ route('edulab.student.lessons.show', $lesson) }}" class="flex flex-col gap-3 px-5 py-4 hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between">
+                    <a href="{{ route(request()->routeIs('learnlab.*') ? 'learnlab.lessons.show' : 'edulab.student.lessons.show', $lesson) }}" class="flex flex-col gap-3 px-5 py-4 hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full {{ $done ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700' }} text-xs font-black">{{ $done ? 'OK' : 'GO' }}</span>
                             <div>

@@ -73,6 +73,14 @@ class PlatformStructureTest extends TestCase
             'admin.courses.index',
             'admin.settings.index',
             'admin.reports.index',
+            'corelab.dashboard',
+            'learnlab.dashboard',
+            'insightlab.dashboard',
+            'insightlab.tests.index',
+            'insightlab.question-bank',
+            'insightlab.student-analytics',
+            'insightlab.group-analytics',
+            'insightlab.predictions',
         ];
 
         foreach ($routes as $route) {

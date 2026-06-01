@@ -33,6 +33,15 @@
                                 <td class="px-6 py-4 text-sm text-gray-600">#{{ $attempt->attempt_number }}</td>
                                 <td class="px-6 py-4 text-sm text-gray-600">
                                     {{ data_get($attempt->diagnostic_summary, 'recommendation', '-') }}
+                                    @if (filled(data_get($attempt->diagnostic_summary, 'recommendations')))
+                                        <div class="mt-2 space-y-1">
+                                            @foreach (data_get($attempt->diagnostic_summary, 'recommendations', []) as $recommendation)
+                                                <div class="rounded-md bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700">
+                                                    {{ $recommendation['action'] ?? 'LearnLab tavsiya' }}
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-600">{{ $attempt->submitted_at?->format('Y-m-d H:i') }}</td>
                             </tr>

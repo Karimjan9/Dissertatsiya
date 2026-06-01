@@ -48,4 +48,10 @@ return [
         ],
     ],
 
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY') ?: env('OPEN_AI_TOKEN') ?: env('open_ai_token'),
+        'model' => env('OPENAI_MODEL', 'gpt-5.5'),
+        'timeout' => env('OPENAI_TIMEOUT', 60),
+    ],
+
 ];

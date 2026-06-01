@@ -5,7 +5,7 @@
                 <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">CodeLab task</p>
                 <h2 class="text-2xl font-bold leading-tight text-gray-900">{{ $task->title }}</h2>
             </div>
-            <a href="{{ route('codelab.editor', $task) }}" class="rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Editorni ochish</a>
+            <a href="{{ route(request()->routeIs('learnlab.*') ? 'learnlab.practice.show' : 'codelab.editor', $task) }}" class="rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Editorni ochish</a>
         </div>
     </x-slot>
 

@@ -1,59 +1,186 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DasturLab Ecosystem
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+DasturLab - Laravel asosida qurilgan 3 platformali ta'lim va coding assessment ekotizimi. Loyiha admin boshqaruvi, kurs/dars jarayoni, kod yozish, avtomatik baholash, test diagnostikasi va monitoringni bitta tizimga jamlaydi.
 
-## About Laravel
+## 3 Platform Architecture
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. CoreLab
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+CoreLab - platformani boshqarish, coding assessment, xavfsizlik va monitoring markazi. U asosan `admin`, `methodist` va `teacher` rollari uchun ishlaydi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Ichki modullar:
 
-## Learning Laravel
+- User Management: user CRUD, role assign, active/block/restore, device/session history, risk score, bulk actions, teacher assignment.
+- Organization Management: groups, departments, teachers, student flows, enrollment overview.
+- Judge System: coding task create, test case create, hidden/public tests, Judge0 integration, auto grading, memory/time limits, plagiarism check uchun tayyor arxitektura.
+- Audit & Security: login history, suspicious activity, device tracking, failed login analytics, risk monitoring.
+- Platform Analytics: total users, active students, coding success rate, top teachers, weak groups, system health.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 2. LearnLab
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+LearnLab - student learning ecosystem. U EduLab va CodeLab funksiyalarini talaba uchun bitta asosiy workspace sifatida birlashtiradi.
 
-## Laravel Sponsors
+Ichki modullar:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Course System: courses, modules, lessons, video/text/file lessons, attachments, bookmarks.
+- Learning Flow: continue learning, lesson progress, module completion, course completion, certificates.
+- Integrated Coding Practice: coding lessons, embedded code editor, run code, submit code, instant feedback, submission history.
+- Student Workspace: my courses, my tasks, my tests, achievements, streak system.
+- Gamification: XP, rating, leaderboard, badges, daily challenge.
 
-### Premium Partners
+Frontend:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- UI uslub: modern educational UI, light theme, clean cards, smooth animations.
+- Layout: sidebar, top progress header, course cards, interactive lesson pages.
+- `/learnlab/dashboard`
+- `/learnlab/courses`
+- `/learnlab/lesson/{id}`
+- `/learnlab/practice/{task}`
+- `/learnlab/leaderboard`
+- `/learnlab/profile`
 
-## Contributing
+### 3. InsightLab
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+InsightLab - diagnostika, bilim tahlili va AI analytics platformasi. U TestLab va AnalyticLab funksiyalarini teacher, admin va methodist uchun bitta data platformaga birlashtiradi.
 
-## Code of Conduct
+Ichki modullar:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Testing System: quiz builder, question bank, attempts, auto grading, timer, randomization.
+- AI Test Generator: OpenAI structured output orqali draft test, explanation, difficulty, quality score va Bloom taxonomy tag yaratish.
+- Diagnostics: weak topics, student performance, learning gaps, failure prediction.
+- Advanced Analytics: learning analytics, teacher efficiency, group comparison, course completion analytics, risk prediction, engagement tracking.
+- AI Recommendations: weak topic bo'yicha LearnLab practice task tavsiya qilish, inactive student uchun teacher alert.
 
-## Security Vulnerabilities
+Frontend:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- UI uslub: analytics-heavy, charts, heatmaps, data visualization.
+- Dashboard: performance trends, weak topic analysis, student heatmap, engagement graphs.
+- `/insightlab/dashboard`
+- `/insightlab/ai-test-generator`
+- `/insightlab/tests`
+- `/insightlab/question-bank`
+- `/insightlab/student-analytics`
+- `/insightlab/group-analytics`
+- `/insightlab/predictions`
 
-## License
+## Platform Interconnect
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- LearnLab -> CoreLab: student coding task yuboradi, CoreLab Judge Engine baholaydi va natija LearnLab editoriga qaytadi.
+- LearnLab -> InsightLab: lesson completed, test passed/failed, coding passed/failed va inactive activity eventlari analytics logga tushadi.
+- InsightLab -> LearnLab: weak topic yoki inactivity signalidan practice task, teacher alert yoki learning recommendation yaratiladi.
+- CoreLab -> InsightLab: AI API settings, token usage va generation logs orqali AI modullar monitoring qilinadi.
+
+## Domain Namespace
+
+Logical separation bosqichma-bosqich `App\Domain` ostiga ko'chiriladi:
+
+- `App\Domain\Core\*`: user management, judge engine, task/submission control.
+- `App\Domain\Learn\*`: course, lesson, learning activity, student workspace.
+- `App\Domain\Insight\*`: analytics, diagnostics, recommendations, predictions.
+
+Mavjud `App\Models` klasslari hozircha compatibility uchun saqlanadi; yangi domain klasslari ularning ustidan aniq platforma boundary beradi.
+
+## Strategic Roadmap
+
+Keyingi 10 ta ish:
+
+1. `AdminLabController`ni CoreLab controller/service'lariga bo'lish.
+2. Platforma namespace'larini kuchaytirish: `CoreLab/*`, `LearnLab/*`, `InsightLab/*`.
+3. Unified dashboard architecture yaratish.
+4. LearnLab lesson flow'ni to'liq tugatish.
+5. Embedded Monaco editor qilish.
+6. Judge0 execution'ni async queue orqali ishlatish.
+7. Analytics'ni real metric pipeline'ga o'tkazish.
+8. Notification system: assignment, deadline, inactive warning, teacher alert.
+9. Gamification system: XP, badges, streak, daily challenge.
+10. Realtime progress updates: Laravel Reverb/WebSocket.
+
+Strategik pozitsiya: bu oddiy LMS emas, balki Learning + Coding + Analytics ecosystem. To'g'ri yig'ilsa universitet, IT academy, coding school va corporate training uchun SaaS platformaga aylanishi mumkin.
+
+## Texnik Stack
+
+- Backend: Laravel 12, PHP 8.2+
+- Frontend: Blade, Tailwind CSS, Alpine.js
+- Auth: Laravel Breeze
+- Database: MySQL
+- Code execution: Judge0 API
+- AI test generation: OpenAI Responses API structured output
+- Tests: PHPUnit
+
+## CoreLab Frontend
+
+- UI uslub: dark dashboard, professional admin panel, grafik va monitoring style.
+- `/CoreLab/dashboard` - umumiy monitoring va platform ko'rsatkichlari.
+- `/CoreLab/ai-settings` - OpenAI API key status, model, token usage, generation logs va human-in-the-loop security monitoring.
+- `/CoreLab/users` - user management.
+- `/CoreLab/groups` - organization groups.
+- `/CoreLab/courses` - course overview.
+- `/CoreLab/tasks` - Judge System coding tasks.
+- `/CoreLab/submissions` - submission stream va grading monitoring.
+- `/CoreLab/risk-monitor` - audit, suspicious activity va risk score.
+- `/CoreLab/analytics` - platform analytics.
+
+## Asosiy Route Guruhlari
+
+- `/dashboard` - rolga qarab dashboard redirect.
+- `/CoreLab/*` - CoreLab boshqaruv va monitoring qismi.
+- `/learnlab/*` - LearnLab student workspace.
+- `/insightlab/*` - InsightLab diagnostics va analytics workspace.
+- `/admin/*` - eski AdminLab route'lari, ichki moslik uchun saqlangan.
+- `/teacher/*` - teacher workspace, kurs/test/task boshqaruvi.
+- `/student/*` - student dashboard, kurslar, testlar, coding tasks.
+- `/codelab/*` - coding workspace va submissions.
+- `/edulab/*` - kurs, dars, progress va analytics.
+- `/methodist/*` - metodist/super admin hududi.
+
+## Xavfsizlik
+
+CodeLab foydalanuvchi kodini Laravel serverida lokal ishga tushirmaydi. Kod Judge0 sandbox xizmatiga yuboriladi. Batafsil: `docs/JUDGE0_SAFE_EXECUTION.md`.
+
+AI testlar studentlarga to'g'ridan-to'g'ri berilmaydi. InsightLab avval draft yaratadi, teacher anonim preview/edit/regenerate qiladi, faqat approve qilingandan keyin LearnLab/TestLab orqali studentlarga ochiladi. Bu human-in-the-loop AI flowi sifatida hujjatlashtirilgan: `docs/INSIGHTLAB_AI_TEST_GENERATOR.md`.
+
+## Judge0 Deployment
+
+Serverda lokal Judge0 ishlatish uchun eng qulay yo'l - Judge0 ni Docker Compose orqali alohida stack sifatida ko'tarish. Bu variantda RapidAPI kerak emas va `.env` ichida `JUDGE0_API_KEY` bo'sh qoladi.
+
+Laravel va Judge0 bitta serverda bo'lsa:
+
+```env
+CODE_EXECUTION_DRIVER=judge0
+JUDGE0_BASE_URL=http://127.0.0.1:2358
+JUDGE0_API_KEY=
+JUDGE0_RAPIDAPI_HOST=
+JUDGE0_TIMEOUT=20
+```
+
+Judge0 alohida serverda bo'lsa, `JUDGE0_BASE_URL` qiymatiga o'sha serverning private IP manzili yoki ichki domaini yoziladi:
+
+```env
+JUDGE0_BASE_URL=http://JUDGE0_SERVER_IP:2358
+```
+
+Sozlamadan keyin:
+
+```bash
+php artisan config:clear
+```
+
+Judge0 portini public internetga ochmaslik tavsiya qilinadi. Laravel serveri kira oladigan private network, firewall yoki reverse proxy orqali cheklangan endpoint xavfsizroq. Batafsil Docker yo'riqnoma: `docs/JUDGE0_SAFE_EXECUTION.md`.
+
+## Development
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm run dev
+php artisan serve
+```
+
+Testlarni ishga tushirish:
+
+```bash
+php artisan test
+```

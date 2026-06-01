@@ -57,7 +57,7 @@
                             @endforeach
                             @foreach ($lesson->tasks as $task)
                                 @php($accepted = $task->submissions()->where('user_id', auth()->id())->where('status', 'Accepted')->exists())
-                                <a href="{{ route('codelab.editor', $task) }}" class="rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
+                                <a href="{{ route('learnlab.practice.show', $task) }}" class="rounded-lg border border-indigo-200 bg-white px-4 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
                                     Coding task: {{ $task->title }} {{ $accepted ? '(Completed)' : '' }}
                                 </a>
                             @endforeach
@@ -65,11 +65,11 @@
                     </section>
                 @endif
 
-                <form method="POST" action="{{ route('edulab.student.lessons.complete', $lesson) }}" class="mt-8 flex flex-wrap gap-3">
+                <form method="POST" action="{{ route('learnlab.lessons.complete', $lesson) }}" class="mt-8 flex flex-wrap gap-3">
                     @csrf
                     <button class="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">Mark as completed</button>
                     @if ($nextLesson)
-                        <a href="{{ route('edulab.student.lessons.show', $nextLesson) }}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Next Lesson</a>
+                        <a href="{{ route('learnlab.lessons.show', $nextLesson) }}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Next Lesson</a>
                     @endif
                 </form>
             </article>

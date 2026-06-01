@@ -8,6 +8,8 @@ use App\Http\Controllers\EduLab\CourseController as EduLabCourseController;
 use App\Http\Controllers\EduLab\DashboardController as EduLabDashboardController;
 use App\Http\Controllers\EduLab\LessonController as EduLabLessonController;
 use App\Http\Controllers\EduLab\ModuleController as EduLabModuleController;
+use App\Http\Controllers\InsightLab\AiTestGeneratorController;
+use App\Http\Controllers\InsightLabController;
 use App\Http\Controllers\JudgeLabController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TestLabController;
@@ -85,6 +87,49 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             });
         });
 
+    Route::prefix('learnlab')
+        ->name('learnlab.')
+        ->middleware('role:student')
+        ->group(function () {
+            Route::redirect('/', '/learnlab/dashboard')->name('home');
+            Route::get('/dashboard', [EduLabDashboardController::class, 'student'])->name('dashboard');
+            Route::get('/courses', [EduLabCourseController::class, 'studentIndex'])->name('courses.index');
+            Route::get('/courses/{course}', [EduLabCourseController::class, 'studentShow'])->name('courses.show');
+            Route::post('/courses/{course}/enroll', [EduLabCourseController::class, 'enroll'])->name('courses.enroll');
+            Route::get('/lesson/{lesson}', [EduLabLessonController::class, 'studentShow'])->name('lessons.show');
+            Route::post('/lesson/{lesson}/complete', [EduLabLessonController::class, 'complete'])->name('lessons.complete');
+            Route::get('/tasks', [CodeLabController::class, 'tasks'])->name('tasks.index');
+            Route::get('/practice/{task}', [CodeLabController::class, 'taskEditor'])->name('practice.show');
+            Route::post('/practice/{task}/submit', [CodeLabController::class, 'submitTask'])->name('practice.submit');
+            Route::post('/save', [CodeLabController::class, 'save'])->name('save');
+            Route::post('/run', [CodeLabController::class, 'run'])->name('run');
+            Route::get('/submissions', [CodeLabController::class, 'submissions'])->name('submissions.index');
+            Route::get('/leaderboard', [CodeLabController::class, 'leaderboard'])->name('leaderboard');
+            Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+        });
+
+    Route::prefix('insightlab')
+        ->name('insightlab.')
+        ->middleware('role:administrator,admin,teacher,super_admin')
+        ->group(function () {
+            Route::redirect('/', '/insightlab/dashboard')->name('home');
+            Route::get('/dashboard', [InsightLabController::class, 'dashboard'])->name('dashboard');
+            Route::get('/ai-test-generator', [AiTestGeneratorController::class, 'index'])->name('ai-test-generator.index');
+            Route::post('/ai-test-generator', [AiTestGeneratorController::class, 'store'])->name('ai-test-generator.store');
+            Route::get('/ai-test-generator/{generation}', [AiTestGeneratorController::class, 'show'])->name('ai-test-generator.show');
+            Route::patch('/ai-test-generator/{generation}/questions/{question}', [AiTestGeneratorController::class, 'updateQuestion'])->name('ai-test-generator.questions.update');
+            Route::post('/ai-test-generator/{generation}/questions/{question}/regenerate', [AiTestGeneratorController::class, 'regenerateQuestion'])->name('ai-test-generator.questions.regenerate');
+            Route::delete('/ai-test-generator/{generation}/questions/{question}', [AiTestGeneratorController::class, 'deleteQuestion'])->name('ai-test-generator.questions.destroy');
+            Route::post('/ai-test-generator/{generation}/approve', [AiTestGeneratorController::class, 'approve'])->name('ai-test-generator.approve');
+            Route::get('/tests', [InsightLabController::class, 'tests'])->name('tests.index');
+            Route::post('/tests', [TestLabController::class, 'storeTeacherTest'])->name('tests.store');
+            Route::get('/question-bank', [InsightLabController::class, 'questionBank'])->name('question-bank');
+            Route::post('/question-bank', [TestLabController::class, 'storeQuestion'])->name('questions.store');
+            Route::get('/student-analytics', [InsightLabController::class, 'studentAnalytics'])->name('student-analytics');
+            Route::get('/group-analytics', [InsightLabController::class, 'groupAnalytics'])->name('group-analytics');
+            Route::get('/predictions', [InsightLabController::class, 'predictions'])->name('predictions');
+        });
+
     Route::prefix('admin')
         ->name('admin.')
         ->middleware('admin')
@@ -125,6 +170,21 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             Route::get('/settings', [AdminLabController::class, 'settings'])->name('settings.index');
             Route::get('/roles', [AdminLabController::class, 'roles'])->name('roles.index');
             Route::get('/reports', [AdminLabController::class, 'reports'])->name('reports.index');
+        });
+
+    Route::prefix('CoreLab')
+        ->name('corelab.')
+        ->middleware('role:administrator,admin,teacher,super_admin')
+        ->group(function () {
+            Route::get('/dashboard', [AdminLabController::class, 'dashboard'])->name('dashboard');
+            Route::get('/users', [AdminLabController::class, 'users'])->name('users.index');
+            Route::get('/groups', [AdminLabController::class, 'groups'])->name('groups.index');
+            Route::get('/courses', [AdminLabController::class, 'courses'])->name('courses.index');
+            Route::get('/tasks', [AdminLabController::class, 'coreTasks'])->name('tasks.index');
+            Route::get('/submissions', [AdminLabController::class, 'coreSubmissions'])->name('submissions.index');
+            Route::get('/ai-settings', [AdminLabController::class, 'aiSettings'])->name('ai-settings');
+            Route::get('/risk-monitor', [AdminLabController::class, 'riskUsers'])->name('risk-monitor');
+            Route::get('/analytics', [AdminLabController::class, 'reports'])->name('analytics');
         });
 
     Route::prefix('student')

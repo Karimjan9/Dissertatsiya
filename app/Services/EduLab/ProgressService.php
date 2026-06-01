@@ -2,6 +2,7 @@
 
 namespace App\Services\EduLab;
 
+use App\Domain\Insight\AnalyticsEventRecorder;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
@@ -9,6 +10,10 @@ use App\Models\User;
 
 class ProgressService
 {
+    public function __construct(
+        private readonly AnalyticsEventRecorder $events,
+    ) {}
+
     public function enroll(User $student, Course $course): void
     {
         $student->courses()->syncWithoutDetaching([
@@ -28,6 +33,18 @@ class ProgressService
         );
 
         $this->syncCourseProgress($student, $lesson->course);
+
+        $this->events->record(
+            user: $student,
+            actionType: 'lesson_completed',
+            value: [
+                'platform' => 'LearnLab',
+                'source' => 'lesson_flow',
+                'progress_percent' => 100,
+            ],
+            courseId: $lesson->course_id,
+            lessonId: $lesson->id,
+        );
 
         return $progress;
     }

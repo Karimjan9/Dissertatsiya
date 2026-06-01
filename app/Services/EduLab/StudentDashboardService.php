@@ -31,9 +31,9 @@ class StudentDashboardService
                 'last_activity' => $courses->max('pivot.updated_at'),
             ],
             'links' => [
-                ['label' => 'Kurslar', 'url' => route('edulab.student.courses.index')],
-                ['label' => 'CodeLab', 'url' => route('student.codelab')],
-                ['label' => 'Submissionlar', 'url' => route('student.submissions.index')],
+                ['label' => 'Kurslar', 'url' => route('learnlab.courses.index')],
+                ['label' => 'Practice', 'url' => route('learnlab.tasks.index')],
+                ['label' => 'Submissionlar', 'url' => route('learnlab.submissions.index')],
                 ['label' => 'Testlar', 'url' => route('student.tests.index')],
             ],
         ];

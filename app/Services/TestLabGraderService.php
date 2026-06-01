@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Domain\Insight\AnalyticsEventRecorder;
+use App\Domain\Insight\RecommendationEngine;
 use App\Models\Question;
 use App\Models\StudentTestAttempt;
 use App\Models\TestLabTest;
@@ -11,6 +13,11 @@ use RuntimeException;
 
 class TestLabGraderService
 {
+    public function __construct(
+        private readonly AnalyticsEventRecorder $events,
+        private readonly RecommendationEngine $recommendations,
+    ) {}
+
     /**
      * @param array<string, mixed> $answers
      */
@@ -63,6 +70,9 @@ class TestLabGraderService
             $topicStats[$topic]['mistakes'] += $result['is_correct'] ? 0 : 1;
         }
 
+        $diagnosticSummary = $this->diagnosticSummary(collect($topicStats));
+        $diagnosticSummary['recommendations'] = $this->recommendations->practiceForWeakTopics($diagnosticSummary['weak_topics'] ?? []);
+
         $attempt = $user->testAttempts()->create([
             'test_id' => $test->id,
             'score' => $score,
@@ -75,10 +85,28 @@ class TestLabGraderService
             'submitted_at' => now(),
             'duration_seconds' => null,
             'topic_breakdown' => array_values($topicStats),
-            'diagnostic_summary' => $this->diagnosticSummary(collect($topicStats)),
+            'diagnostic_summary' => $diagnosticSummary,
         ]);
 
         $attempt->answers()->createMany($gradedAnswers);
+        $percent = $maxScore > 0 ? (int) round(($score / $maxScore) * 100) : 0;
+
+        $this->events->record(
+            user: $user,
+            actionType: $percent >= 60 ? 'test_passed' : 'test_failed',
+            value: [
+                'platform' => 'LearnLab',
+                'target' => 'InsightLab',
+                'score' => $score,
+                'max_score' => $maxScore,
+                'percent' => $percent,
+                'weak_topics' => $attempt->diagnostic_summary['weak_topics'] ?? [],
+                'recommendations' => $this->recommendations->practiceForWeakTopics($attempt->diagnostic_summary['weak_topics'] ?? []),
+            ],
+            courseId: $test->course_id,
+            lessonId: $test->lesson_id,
+            testId: $test->id,
+        );
 
         return $attempt->load('test', 'answers.question');
     }

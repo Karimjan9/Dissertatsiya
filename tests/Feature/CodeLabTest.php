@@ -205,6 +205,11 @@ class CodeLabTest extends TestCase
             'total_tests' => 2,
             'attempt_number' => 1,
         ]);
+        $this->assertDatabaseHas('analytics_logs', [
+            'user_id' => $user->id,
+            'task_id' => $task->id,
+            'action_type' => 'coding_passed',
+        ]);
         $this->assertDatabaseCount('submission_test_results', 2);
     }
 
@@ -245,6 +250,12 @@ class CodeLabTest extends TestCase
             ->assertJsonPath('submission.status', 'Wrong Answer')
             ->assertJsonPath('submission.score', 1)
             ->assertJsonPath('submission.passed_tests', 1);
+
+        $this->assertDatabaseHas('analytics_logs', [
+            'user_id' => $user->id,
+            'task_id' => $task->id,
+            'action_type' => 'coding_failed',
+        ]);
     }
 
     private function student(): User

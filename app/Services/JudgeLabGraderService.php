@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domain\Insight\AnalyticsEventRecorder;
 use App\Models\Submission;
 use App\Models\Task;
 use App\Models\TaskTestCase;
@@ -14,6 +15,7 @@ class JudgeLabGraderService
     public function __construct(
         private readonly Judge0CodeExecutionService $execution,
         private readonly ProgressService $progress,
+        private readonly AnalyticsEventRecorder $events,
     ) {}
 
     public function grade(User $user, Task $task, string $language, string $sourceCode): Submission
@@ -86,6 +88,23 @@ class JudgeLabGraderService
             $this->progress->enroll($user, $task->lesson->course);
             $this->progress->markLessonRead($user, $task->lesson);
         }
+
+        $this->events->record(
+            user: $user,
+            actionType: $submission->status === 'Accepted' ? 'coding_passed' : 'coding_failed',
+            value: [
+                'platform' => 'LearnLab',
+                'engine' => 'CoreLab Judge Engine',
+                'status' => $submission->status,
+                'score' => $submission->score,
+                'max_score' => $submission->max_score,
+                'passed_tests' => $submission->passed_tests,
+                'total_tests' => $submission->total_tests,
+            ],
+            courseId: $task->course_id,
+            lessonId: $task->lesson_id,
+            taskId: $task->id,
+        );
 
         return $submission->load('testResults');
     }
